@@ -172,24 +172,4 @@ Khoá bắt đầu bằng `_` trong JSON được coi là ghi chú; khoá sai t�
 | 4 Mở rộng | so sánh phương pháp, đánh giá định lượng, đo thời gian, có công cụ demo `--show` |
 | 5 Báo cáo | gợi ý ở mục 10 |
 
-## 9. Hạn chế cần nêu trong báo cáo (thảo luận trung thực)
-
-- Giả định **mặt đường phẳng, camera cố định**; tốc độ phụ thuộc trực tiếp vào kích thước thật khai báo ở bước hiệu chỉnh – sai 10 % kích thước ⇒ sai ~10 % tốc độ.
-- Điểm chạm đất = giữa cạnh dưới bbox; bbox bị cắt ở mép khung hình, hoặc bóng xe/xe che nhau làm sai vị trí.
-- Làn đường: Hough dễ rung và có thể khớp nhầm vào mép xe/vỉa hè; LSD ổn định hơn nhưng chậm hơn ~6 lần (CPU). Đường cong hoặc vạch mờ cần mô hình bậc cao hơn (chưa làm).
-- Trừ nền: không phân loại xe, xe dừng lâu bị "tan vào nền", xe dính nhau bị gộp một bbox; mô hình YOLO đã huấn luyện sẵn nên lỗi ở điều kiện ban đêm/mưa.
-- Tracker tham lam theo IoU, không có re-identification ⇒ ID có thể đổi khi bị che lâu.
-- Trên video giả lập, số liệu đẹp hơn video thật; trong báo cáo hãy báo cáo cả hai và nói rõ.
-
-## 10. Gợi ý dàn ý báo cáo & phân công (3–4 người)
-
-**Dàn ý:** (1) Bài toán & dữ liệu → (2) Pipeline tổng thể (dùng sơ đồ mục 5) → (3) Từng module + hình `output/figure_pipeline_steps.png` → (4) Thực nghiệm: bảng so sánh Hough/LSD, YOLO/trừ nền, sai số tốc độ, thời gian từng giai đoạn → (5) Thảo luận, hạn chế (mục 9) → (6) Phân công + link repo.
-
-**Phân công gợi ý:**
-| Thành viên | Phần |
-|---|---|
-| A | Dữ liệu + tiền xử lý + hiệu chỉnh BEV (`preprocessing`, `homography`, `calibrate_bev`) |
-| B | Làn đường + so sánh Hough/LSD (`lane_detection`, một phần `evaluation`) |
-| C | Detection + tracking + tốc độ (`detection`, `tracking`, `speed_estimation`) |
-| D | Trực quan, đánh giá, demo, báo cáo (`visualization`, `evaluation`, `pipeline`) |
 
